@@ -24,11 +24,11 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ secrets.ACR_LOGIN_SERVER }}/ordinario:latest
+          tags: ${{ secrets.ACR_LOGIN_SERVER }}/ordinario:${{ github.sha }}
 
       - name: Desplegar en Azure Web App
         uses: azure/webapps-deploy@v3
         with:
-          app-name: 'ordinario-nube'
+          app-name: 'ordinario-nube-ximegeraal'
           publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
-          images: '${{ secrets.ACR_LOGIN_SERVER }}/ordinario:latest'
+          images: '${{ secrets.ACR_LOGIN_SERVER }}/ordinario:${{ github.sha }}'
